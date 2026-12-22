@@ -10,8 +10,6 @@
   const ctaBtn = document.getElementById('cta-btn');
   const ctaResult = document.getElementById('cta-result');
   const backBtn = document.getElementById('back-to-reason-btn');
-  const shareBtn = document.getElementById('share-btn');
-  const shareBtnLabel = document.getElementById('share-btn-label');
   const logLines = Array.from(document.querySelectorAll('.error-log .log-line'));
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -153,7 +151,7 @@
   resizeCelebration();
   window.addEventListener('resize', resizeCelebration, { passive: true });
 
-  const SPARK_COLORS = ['#fbbf24', '#f59e0b', '#ea580c', '#f8f4ed', '#fde68a', '#fb923c'];
+  const SPARK_COLORS = ['#fbbf24', '#f59e0b', '#d97706', '#f8f4ed', '#fde68a'];
 
   function spawnFireworkBurst(x, y, count = 42) {
     for (let i = 0; i < count; i++) {
@@ -244,37 +242,7 @@
     });
   }
 
-  // ---- Share / Copy Link ----
-  if (shareBtn && shareBtnLabel) {
-    shareBtn.addEventListener('click', async () => {
-      const shareData = {
-        title: '10 důvodů, proč by měl Mára jet na Silvestr už 29.',
-        text: 'Mára potvrdil, že jede už 29. prosince! Pivo se chladí.',
-        url: window.location.href.split('#')[0],
-      };
-
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-          return;
-        } catch {
-          // Fallback to clipboard
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(shareData.url);
-        shareBtnLabel.textContent = 'Odkaz zkopírován!';
-        setTimeout(() => {
-          shareBtnLabel.textContent = 'Poslat do chatu';
-        }, 2200);
-      } catch {
-        shareBtnLabel.textContent = shareData.url;
-      }
-    });
-  }
-
-  // ---- Ambient Beer Bubbles & Ember Sparks ----
+  // ---- Ambient Beer Bubbles & Golden Sparks ----
   const ambientCanvas = document.getElementById('ambient-canvas');
   const aCtx = ambientCanvas.getContext('2d');
   let bubbles = [];
@@ -329,7 +297,7 @@
         aCtx.beginPath();
         aCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         if (b.isEmber) {
-          aCtx.fillStyle = `rgba(249, 115, 22, ${b.alpha})`;
+          aCtx.fillStyle = `rgba(245, 158, 11, ${b.alpha})`;
           aCtx.fill();
         } else {
           aCtx.strokeStyle = `rgba(251, 191, 36, ${b.alpha * 1.25})`;

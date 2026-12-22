@@ -14,11 +14,12 @@
 
   --beer-gold: #f59e0b;
   --beer-foam: #fbbf24;
+  --beer-deep: #d97706;
   --beer-glow: rgba(245, 158, 11, 0.28);
 
-  --ember: #ea580c;
-  --ember-bright: #f97316;
-  --ember-glow: rgba(234, 88, 12, 0.35);
+  --ember: #f59e0b;
+  --ember-bright: #fbbf24;
+  --ember-glow: rgba(245, 158, 11, 0.32);
 
   --text-main: #f8f4ed;
   --text-muted: #b3b9c4;
@@ -57,7 +58,7 @@ body {
   min-height: 100svh;
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.12), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 85% 95%, rgba(234, 88, 12, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 95%, rgba(245, 158, 11, 0.08), transparent 60%),
     linear-gradient(180deg, #0d0f12 0%, #101318 45%, #0d0f12 100%);
   color: var(--text-main);
   overflow-x: hidden;
@@ -121,7 +122,7 @@ body::before {
 .smoke-orb--2 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, #ea580c 0%, transparent 70%);
+  background: radial-gradient(circle, #f59e0b 0%, transparent 70%);
   bottom: 8%;
   right: -100px;
   animation-delay: -6s;
@@ -209,8 +210,8 @@ body::before {
 }
 
 .accent-ember {
-  color: var(--ember-bright);
-  text-shadow: 0 0 28px rgba(234, 88, 12, 0.35);
+  color: var(--beer-foam);
+  text-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
 }
 
 .hero-subtitle {
@@ -271,17 +272,17 @@ body::before {
 }
 
 .tab-btn.is-active[data-tab="go"] {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.16));
-  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.48);
   color: var(--beer-foam);
   box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
 }
 
 .tab-btn.is-active[data-tab="stay"] {
-  background: linear-gradient(135deg, rgba(234, 88, 12, 0.22), rgba(239, 68, 68, 0.18));
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #fca5a5;
-  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--beer-foam);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.1);
 }
 
 .tab-icon {
@@ -338,7 +339,7 @@ body::before {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, var(--beer-foam), var(--ember));
+  background: linear-gradient(180deg, var(--beer-foam), var(--beer-deep));
   opacity: 0.55;
   transition: opacity 0.2s ease;
 }
@@ -442,7 +443,7 @@ body::before {
   padding: 15px 24px;
   border: none;
   border-radius: 14px;
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%);
+  background: var(--beer-gold);
   color: #111317;
   font-family: var(--font-display);
   font-size: 1.22rem;
@@ -450,15 +451,15 @@ body::before {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .cta-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  filter: brightness(1.04);
+  background: var(--beer-foam);
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .cta-btn:active {
@@ -477,7 +478,7 @@ body::before {
 }
 
 .cta-btn--secondary {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 65%, #ea580c 100%);
+  background: var(--beer-gold);
 }
 
 .cta-btn-icon {
@@ -542,33 +543,6 @@ body::before {
 .cta-result-sub {
   font-size: 0.92rem;
   color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--text-main);
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.share-btn:hover {
-  background: rgba(251, 191, 36, 0.14);
-  border-color: rgba(251, 191, 36, 0.45);
-}
-
-.share-btn svg {
-  width: 16px;
-  height: 16px;
 }
 
 /* ============================================================
@@ -577,7 +551,7 @@ body::before {
 .error-404-card {
   padding: 22px 18px 28px;
   background:
-    radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.14), transparent 65%),
+    radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.12), transparent 65%),
     repeating-linear-gradient(
       0deg,
       rgba(255, 255, 255, 0.015) 0px,
@@ -586,7 +560,7 @@ body::before {
       transparent 4px
     ),
     #111317;
-  border: 1px solid rgba(234, 88, 12, 0.35);
+  border: 1px solid rgba(245, 158, 11, 0.32);
   border-radius: var(--radius-lg);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.5);
   text-align: center;
@@ -639,7 +613,7 @@ body::before {
   color: var(--beer-foam);
   text-shadow:
     0 0 22px rgba(245, 158, 11, 0.35),
-    3px 0 0 rgba(234, 88, 12, 0.55);
+    3px 0 0 rgba(245, 158, 11, 0.42);
   letter-spacing: 0.04em;
   user-select: none;
 }
@@ -731,7 +705,7 @@ body::before {
 }
 
 .status-bad { color: #f87171; font-weight: 700; }
-.status-warn { color: #fb923c; font-weight: 700; }
+.status-warn { color: #fbbf24; font-weight: 700; }
 .status-ok { color: #4ade80; font-weight: 700; }
 
 .log-cursor {
