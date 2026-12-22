@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>10 důvodů, proč by měl Mára jet na Silvestr už 29. (a 5 důvodů, proč ne)</title>
+  <meta name="description" content="Pádné argumenty pro příjezd na Silvestr už 29. prosince. Odborná analýza pro Máru: 10 jasných důvodů proč jet a 5 důvodů, proč zůstat doma (spoiler: žádný nejsou).">
+  <meta name="theme-color" content="#0d0f12">
+
+  <!-- Open Graph / Messenger / WhatsApp preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Silvestr pro Máru">
+  <meta property="og:url" content="https://pjenkys.github.io/Silvestr/">
+  <meta property="og:title" content="10 důvodů, proč by měl Mára jet na Silvestr už 29. (a 5 důvodů, proč ne)">
+  <meta property="og:description" content="Oficiální výzva pro Máru: nultej den, točený pivo, žádná Praha a 0 reálnejch výmluv. Mrkni na obě záložky.">
+  <meta property="og:image" content="https://pjenkys.github.io/Silvestr/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10 důvodů, proč by měl Mára jet na Silvestr už 29. (a 5 důvodů, proč ne)">
+  <meta name="twitter:description" content="Oficiální výzva pro Máru: nultej den, točený pivo, žádná Praha a 0 reálnejch výmluv.">
+  <meta name="twitter:image" content="https://pjenkys.github.io/Silvestr/og-image.jpg">
+
+  <!-- Inline SVG Favicon (beer glass with ember spark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0f12'/%3E%3Cpath d='M18 22h22v26a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V22z' fill='%23f59e0b' stroke='%23fbbf24' stroke-width='2'/%3E%3Cpath d='M40 26h6a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-6' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M16 22c0-4 3-7 7-7 2-3 8-3 10 0 4 0 7 3 7 7H16z' fill='%23f8f4ed'/%3E%3Ccircle cx='49' cy='15' r='3' fill='%23ea580c'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Lightweight ambient canvas (beer bubbles & cigarette ember sparks) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Fireworks / confetti burst canvas (on CTA click) -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle CSS smoke glow backdrop -->
+  <div class="smoke-backdrop" aria-hidden="true">
+    <div class="smoke-orb smoke-orb--1"></div>
+    <div class="smoke-orb smoke-orb--2"></div>
+    <div class="smoke-orb smoke-orb--3"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="ember-dot" aria-hidden="true"></span>
+        <span>SILVESTR &middot; NULTEJ DEN &middot; 29. 12.</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="accent-gold">10 důvodů</span>, proč by měl Mára jet na Silvestr už <span class="accent-ember">29.</span>
+      </h1>
+      <p class="hero-subtitle">
+        (a 5 důvodů, proč ne) &mdash; kompletní, nestranná a vědecky podložená analýza pro jednoho nerozhodnýho kamaráda.
+      </p>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs-bar" role="tablist" aria-label="Přepínač důvodů">
+      <button
+        id="tab-go"
+        class="tab-btn is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-go"
+        data-tab="go"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+          <path d="M9 12v6"/>
+          <path d="M13 12v6"/>
+          <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
+          <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+        </svg>
+        <span class="tab-label">10 důvodů, proč JET <span class="tab-date">(29. 12.)</span></span>
+      </button>
+
+      <button
+        id="tab-stay"
+        class="tab-btn"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-stay"
+        data-tab="stay"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m15 9-6 6"/>
+          <path d="m9 9 6 6"/>
+        </svg>
+        <span class="tab-label">5 důvodů, proč NEJET</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- PANEL 1: 10 reasons to GO -->
+      <section
+        id="panel-go"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-go"
+      >
+        <ol class="reasons-list">
+          <!-- 01 -->
+          <li class="reason-card" data-index="1">
+            <div class="reason-meta">
+              <span class="reason-num">01</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+                  <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+                  <path d="M5 8a2.5 2.5 0 0 1 2.5-2.5c.8 0 1.4.4 2 .4s1.3-.9 2.5-.9 1.9.9 2.5.9 1.2-.4 2-.4A2.5 2.5 0 0 1 17 8"/>
+                  <line x1="9" y1="12" x2="9" y2="18"/>
+                  <line x1="13" y1="12" x2="13" y2="18"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Ožere se s kamarády</h2>
+              <p class="reason-text">Žádný čekání na oficiální povel, nejlepší akce začínají nultým dnem.</p>
+            </div>
+          </li>
+
+          <!-- 02 -->
+          <li class="reason-card" data-index="2">
+            <div class="reason-meta">
+              <span class="reason-num">02</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2"/>
+                  <path d="M12 20v2"/>
+                  <path d="m4.93 4.93 1.41 1.41"/>
+                  <path d="m17.66 17.66 1.41 1.41"/>
+                  <path d="M2 12h2"/>
+                  <path d="M20 12h2"/>
+                  <path d="m6.34 17.66-1.41 1.41"/>
+                  <path d="m19.07 4.93-1.41 1.41"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Zbaví se kocoviny dřív, než přijede jeho paní</h2>
+              <p class="reason-text">30. už bude svěží, čistej a ready na příjezd.</p>
+            </div>
+          </li>
+
+          <!-- 03 -->
+          <li class="reason-card" data-index="3">
+            <div class="reason-meta">
+              <span class="reason-num">03</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Už to má zaplacený, takže ušetří za jídlo a energie</h2>
+              <p class="reason-text">Doma by akorát topil a vyžíral lednici, tady má all-inclusive předplaceno.</p>
+            </div>
+          </li>
+
+          <!-- 04 -->
+          <li class="reason-card" data-index="4">
+            <div class="reason-meta">
+              <span class="reason-num">04</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                  <circle cx="7" cy="17" r="2"/>
+                  <path d="M9 17h6"/>
+                  <circle cx="17" cy="17" r="2"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Pojede se o auto míň &ndash; šetříme peněženku a přírodu</h2>
+              <p class="reason-text">Čistá ekologie, nižší náklady a ještě z něj bude Greta z hospody.</p>
+            </div>
+          </li>
+
+          <!-- 05 -->
+          <li class="reason-card" data-index="5">
+            <div class="reason-meta">
+              <span class="reason-num">05</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="13" width="16" height="4" rx="1"/>
+                  <line x1="15" y1="13" x2="15" y2="17"/>
+                  <path d="M21 15h.01"/>
+                  <path d="M19 9c0-2-2-2-2-4"/>
+                  <path d="M22 11c0-2.5-2-2.5-2-5"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Zmizí o den dřív ze zaprcaný Prahy</h2>
+              <p class="reason-text">Žádný šedivý město, davy a prosincovej stres.</p>
+            </div>
+          </li>
+
+          <!-- 06 -->
+          <li class="reason-card" data-index="6">
+            <div class="reason-meta">
+              <span class="reason-num">06</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 4v16"/>
+                  <path d="M2 8h18a2 2 0 0 1 2 2v10"/>
+                  <path d="M2 17h20"/>
+                  <path d="M6 8v9"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Zabere si nejlepší postel</h2>
+              <p class="reason-text">Kdo přijede 29., vybírá si. Kdo 30., bere co zbyde.</p>
+            </div>
+          </li>
+
+          <!-- 07 -->
+          <li class="reason-card" data-index="7">
+            <div class="reason-meta">
+              <span class="reason-num">07</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19 8 5"/>
+                  <path d="M16 5l4 14"/>
+                  <line x1="12" y1="6" x2="12" y2="8"/>
+                  <line x1="12" y1="11" x2="12" y2="13"/>
+                  <line x1="12" y1="16" x2="12" y2="18"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Vyhne se před-silvestrovským kolonám</h2>
+              <p class="reason-text">30. pojedou všichni blázni najednou, 29. je klid.</p>
+            </div>
+          </li>
+
+          <!-- 08 -->
+          <li class="reason-card" data-index="8">
+            <div class="reason-meta">
+              <span class="reason-num">08</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Rozcvičí játra na hlavní večer</h2>
+              <p class="reason-text">Profesionálové taky nejdou na start bez rozehřátí.</p>
+            </div>
+          </li>
+
+          <!-- 09 -->
+          <li class="reason-card" data-index="9">
+            <div class="reason-meta">
+              <span class="reason-num">09</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.9L19 9.8l-4.2 3.2 1.3 5L12 15.1 7.9 18l1.3-5L5 9.8l5.1-1.9L12 3z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">První večer bez plánu bývá vždycky nejlepší</h2>
+              <p class="reason-text">Žádný povinný přípitky, jen pohoda, pivo a kecy.</p>
+            </div>
+          </li>
+
+          <!-- 10 -->
+          <li class="reason-card" data-index="10">
+            <div class="reason-meta">
+              <span class="reason-num">10</span>
+              <span class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  <path d="M8 10h.01"/>
+                  <path d="M12 10h.01"/>
+                  <path d="M16 10h.01"/>
+                </svg>
+              </span>
+            </div>
+            <div class="reason-body">
+              <h2 class="reason-title">Nebude muset poslouchat &bdquo;to jsi měl vidět&ldquo;</h2>
+              <p class="reason-text">Lepší být u legendárních historek osobně než z vyprávění.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- CTA SECTION -->
+        <section class="cta-box" aria-label="Potvrzení příjezdu">
+          <p class="cta-kicker">Verdikt poroty je jednoznačnej</p>
+          <button id="cta-btn" class="cta-btn" type="button">
+            <span class="cta-btn-text">Dobře, serete mě, jedu 29.</span>
+            <svg class="cta-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+
+          <div id="cta-result" class="cta-result" role="status" aria-live="polite" hidden>
+            <div class="cta-result-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>POTVRZENO</span>
+            </div>
+            <p class="cta-result-title">Správná volba, Máro. Pivo se chladí.</p>
+            <p class="cta-result-sub">Výčep startuje 29. 12. Nezapomeň na cíga a dobrou náladu.</p>
+            <button id="share-btn" class="share-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span id="share-btn-label">Poslat do chatu</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- PANEL 2: Error 404 (5 reasons NOT to go) -->
+      <section
+        id="panel-stay"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-stay"
+        hidden
+      >
+        <div class="error-404-card">
+          <div class="tap-display-header">
+            <span class="tap-dot tap-dot--red"></span>
+            <span class="tap-dot tap-dot--amber"></span>
+            <span class="tap-dot tap-dot--off"></span>
+            <span class="tap-label">VYCEP-OS v29.12 // STATUS: CRIT_ERR</span>
+          </div>
+
+          <div class="error-code-wrap" aria-label="Chyba 404">
+            <div class="error-code glitch" data-text="404">404</div>
+          </div>
+
+          <h2 class="error-title">Důvody nenalezeny</h2>
+          <p class="error-text">
+            Prohledali jsme celej internet, kalendář i seznam chabejch výmluv, ale žádnej relevantní důvod, proč nejet už 29., prostě neexistuje.
+          </p>
+
+          <div class="error-log" aria-label="Technický log vyhledávání výmluv">
+            <div class="log-line"><span class="log-prompt">$</span> grep -ri "výmluva" ./mara-silvestr/</div>
+            <div class="log-line" data-delay="180">Checking &quot;nemám čas&quot;... <span class="status-bad">REJECTED</span></div>
+            <div class="log-line" data-delay="360">Checking &quot;jsem unavenej&quot;... <span class="status-bad">INVALID</span></div>
+            <div class="log-line" data-delay="540">Checking &quot;musím něco dodělat&quot;... <span class="status-warn">FAKE</span></div>
+            <div class="log-line" data-delay="720">Checking &quot;přijedu až 30.&quot;... <span class="status-bad">FATAL ERROR</span></div>
+            <div class="log-line" data-delay="900">Result: <span class="status-ok">0 excuses found.</span> <span class="log-cursor" aria-hidden="true">_</span></div>
+          </div>
+
+          <button id="back-to-reason-btn" class="cta-btn cta-btn--secondary" type="button">
+            <svg class="cta-btn-icon cta-btn-icon--left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"/>
+              <path d="m12 19-7-7 7-7"/>
+            </svg>
+            <span class="cta-btn-text">Zpět k rozumu (jedu 29.)</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>Vyrobeno s láskou, pivem a trochou nátlaku. Vidíme se <span class="accent-gold">29. 12.</span></p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
